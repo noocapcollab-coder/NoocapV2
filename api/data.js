@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   try {
     const now = Date.now();
     if (!cache || now - cache.at >= CACHE_TTL_MS || (req.query && req.query.fresh)) {
-      const { rows, boards, errors } = await readBoards(token);
+      const { rows, boards, errors } = await readBoards(token, { fresh: !!(req.query && req.query.fresh) });
       const pipeline = rows
         .filter((r) => r.status !== "Archived")
         .map((r) => ({
